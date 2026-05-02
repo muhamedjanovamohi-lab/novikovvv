@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVIKOV Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:#050505;color:white;overflow-x:hidden;}
+.hero{height:100vh;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.8)),url('https://avatars.mds.yandex.net/get-altay/15288133/2a000001983aae488e13b56f8c75b8a25bfc/orig');background-size:cover;background-position:center;display:flex;justify-content:center;align-items:center;text-align:center;padding:20px;}
+.hero-content{max-width:900px;}
+.hero h1{font-size:90px;font-weight:800;letter-spacing:4px;margin-bottom:20px;}
+.hero p{font-size:22px;color:#ddd;line-height:1.8;margin-bottom:40px;}
+.hero-buttons{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;}
+.hero-buttons a{padding:17px 35px;border-radius:16px;text-decoration:none;font-weight:700;transition:.3s;}
+.menu-btn{background:white;color:black;}
+.telegram-btn{border:2px solid white;color:white;}
+.hero-buttons a:hover{transform:translateY(-5px);}
+.info{padding:90px 7%;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;}
+.info-card{background:#111;padding:40px;border-radius:30px;text-align:center;border:1px solid rgba(255,255,255,.08);transition:.3s;}
+.info-card:hover{transform:translateY(-10px);}
+.info-card h2{font-size:32px;margin-bottom:15px;}
+.info-card p{color:#aaa;line-height:1.8;}
+.menu{padding:40px 7% 100px;}
+.title{text-align:center;font-size:65px;margin-bottom:70px;}
+.foods{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;}
+.card{background:#111;border-radius:30px;overflow:hidden;transition:.4s;border:1px solid rgba(255,255,255,.08);}
+.card:hover{transform:translateY(-10px);}
+.card img{width:100%;height:260px;object-fit:cover;}
+.content{padding:24px;}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.food-name{font-size:24px;font-weight:700;}
+.price{font-size:22px;font-weight:700;color:gold;}
+.desc{color:#aaa;line-height:1.7;margin-bottom:20px;}
+.order-btn{width:100%;padding:16px;border:none;border-radius:14px;background:gold;color:black;font-weight:700;cursor:pointer;}
+.about{padding:100px 7%;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:60px;align-items:center;}
+.about img{width:100%;height:550px;object-fit:cover;border-radius:30px;}
+.about-text h1{font-size:60px;margin-bottom:25px;}
+.about-text p{color:#aaa;line-height:2;margin-bottom:25px;}
+footer{text-align:center;padding:60px 20px;border-top:1px solid rgba(255,255,255,.08);}
+footer h1{font-size:45px;margin-bottom:15px;}
+footer p{color:#888;margin-bottom:15px;}
+footer a{color:gold;text-decoration:none;}
+@media(max-width:900px){.hero h1{font-size:55px;}.title{font-size:42px;}.about-text h1{font-size:42px;}}
+@media(max-width:600px){.hero h1{font-size:38px;}.hero p{font-size:17px;}.hero-buttons a{width:100%;}.title{font-size:34px;}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="hero-content">
+<h1>NOVIKOV</h1>
+<p>Luxury restaurant experience with premium atmosphere and world-class cuisine</p>
+<div class="hero-buttons">
+<a href="#menu" class="menu-btn">View Menu</a>
+<a href="https://t.me/xllmnn_77" target="_blank" class="telegram-btn">Telegram Order</a>
+</div>
+</div>
+</section>
+
+<section class="info">
+<div class="info-card"><h2>Location</h2><p>Tashkent city Zone</p></div>
+<div class="info-card"><h2>Open</h2><p>09:00 - 22:00</p></div>
+<div class="info-card"><h2>Luxury</h2><p>Premium Dining Experience</p></div>
+</section>
+
+<section class="menu" id="menu">
+<h1 class="title">Premium Menu</h1>
+<div class="foods" id="foods"></div>
+</section>
+
+<section class="about">
+<img src="https://www.afisha.uz/uploads/media/2025/10/8a72ea01adc8ee21db3282c8709944fd.jpg">
+<div class="about-text">
+<h1>About Novikov</h1>
+<p>Luxury restaurant with elite atmosphere and world cuisine.</p>
+<p>Designed for premium guests who love high class dining experience.</p>
+</div>
+</section>
+
+<footer>
+<h1>NOVIKOV</h1>
+<p>Premium Restaurant © 2026</p>
+<a href="https://t.me/xllmnn_77">@xllmnn_77</a>
+</footer>
+
+<script>
+const foods=[
+["Wagyu Steak","$145","https://www.dukeshill.co.uk/cdn/shop/files/Japanese_A5_Wagyu_Beef_Ribeye_Steak_300g_2.png?v=1740591229&width=1024"],
+["Golden Sushi","$130","https://thumbs.dreamstime.com/b/platter-luxurious-sushi-rolls-individually-wrapped-gold-leaf-displayed-black-marble-plate-golden-sushi-rolls-arranged-360085375.jpg"],
+["Black Burger","$80","https://t3.ftcdn.net/jpg/01/69/64/48/360_F_169644870_R7tbp2HsFC6W9QDg6O8skQAtKH7SAflS.jpg"],
+["Salmon Steak","$120","https://www.cubesnjuliennes.com/wp-content/uploads/2022/12/Air-Fryer-Salmon-Steaks-Recipe-500x500.jpg"],
+["Truffle Pasta","$95","https://www.gordonramsayrestaurants.com/assets/Uploads/_resampled/CroppedFocusedImage192072049-66-truffle-web.jpg"],
+["Lobster Plate","$160","https://www.fergusonaustralia.com/wp-content/uploads/2019/12/Seafood-platter-4.jpg"],
+["Caesar Salad","$55","https://www.jonesdairyfarm.com/wp-content/uploads/2024/10/Bacon-Caesar-Salad-1024x683.jpg"],
+["BBQ Ribs","$110","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi7KbLN9NY4Zc8rngbRgGJhjAUGsFBd6dVdA&s"],
+["Chicken Curry","$75","https://cdn-ilebiak.nitrocdn.com/pvZLUVBCBEdPhoZIpzQDlQTCJtXdlADr/assets/images/optimized/rev-e819c93/thehappyfoodie.co.uk/wp-content/uploads/2024/09/Nadiya_CookOnceEatTwice_Chicken_Curry-683x1024.jpg"],
+["Seafood Platter","$150","https://stemandspoon.com/wp-content/uploads/2022/11/seafood-charcuterie-board-featured-720x720.jpg"],
+["Ribeye Steak","$155","https://supermancooks.com/wp-content/uploads/2023/03/ribeye-steak-featured.jpg"],
+["French Fries","$40","https://kirbiecravings.com/wp-content/uploads/2019/09/easy-french-fries-1.jpg"],
+["Chocolate Cake","$60","https://popmenucloud.com/cdn-cgi/image/width%3D1200%2Cheight%3D1200%2Cfit%3Dscale-down%2Cformat%3Dauto%2Cquality%3D60/cuqxawgo/52f2fbd2-f0fc-46f6-acf8-c29730830b5d.jpg"],
+["Cheesecake","$65","https://sallysbakingaddiction.com/wp-content/uploads/2022/10/classic-cheesecake-recipe.jpg"],
+["Ice Cream","$45","https://www.foodandwine.com/thmb/QnTrAIt3aY1g4ToQEk-jULmKMsQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/vanilla-ice-cream-FT-RECIPE0324-cebca493f53c4431a0049ea65bfb4796.jpg"],
+["Mojito","$35","https://punchdrink.com/wp-content/uploads/2024/07/Article2-Mojito-Caballito-Cocktail-Recipe-Lei-Lo-Houston.jpg?w=800"],
+["Pancakes","$50","https://www.bhg.com/thmb/B1Mbx1q9AgIEJ8PbQpPq0QPs820=/4000x0/filters:no_upscale():strip_icc()/bhg-recipe-pancakes-waffles-pancakes-Hero-01-372c4cad318d4373b6288e993a60ca62.jpg"],
+["Pizza Margherita","$70","https://www.foodandwine.com/thmb/7BpSJWDh1s-2M2ooRPHoy07apq4=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/mozzarella-pizza-margherita-FT-RECIPE0621-11fa41ceb1a5465d9036a23da87dd3d4.jpg"],
+["Spaghetti","$78","https://acfp.com/wp-content/uploads/2025/03/Anthonys-11-19-24_033-1.webp"],
+["T-Bone Steak","$140","https://food.fnr.sndimg.com/content/dam/images/food/fullset/2007/1/2/0/valentines_steak.jpg.rend.hgtvcom.1280.960.suffix/1557859049553.webp"],
+["Grilled Chicken","$68","https://www.cookedandloved.com/wp-content/uploads/2025/02/grilled-chicken-tenders-feature-hero-1.jpg"],
+["Fish Grill","$85","https://cdn.mos.cms.futurecdn.net/fzUk9Xi7ko4ki5JWp753ZX.jpg"],
+["Asian Noodles","$72","https://www.bluezones.com/wp-content/uploads/2023/03/Asian-Stir-Fry-Noodles-@elavegan-copy.jpg"],
+["Fruit Bowl","$48","https://cdn.foodfaithfitness.com/uploads/2025/03/a-fresh_fruit_bowl-feature-1.jpeg"],
+["Luxury Breakfast","$90","https://hendersonfinefoodco.com/wp-content/uploads/2019/10/LUXURY-BREAKFAST-PACK-scaled.jpg"],
+["Steak Burger","$95","https://www.foodandwine.com/thmb/pBTOWNMV6HiFgilJuzVNzJxMmZI=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/steak-burger-with-au-poivre-special-sauce-ft-RECIPE0219-fe75e1536dbb49d7b9bf7908049341e3.jpg"],
+["Shrimp Pasta","$88","https://www.billyparisi.com/wp-content/uploads/2025/06/garlic-shrimp-pasta-2.jpg"],
+["Tiramisu","$62","https://www.carluccios.com/cdn/shop/articles/Tiramisu_1d9de3f3-1f3d-40c4-bcab-b1c669a7616d.jpg?v=1752744640"],
+["Sashimi","$125","https://static.sushiwok.ru/img//ac2aff5f9a9c86541ae0590df76b15c3/1024x1024"],
+["Hot Wings","$70","https://www.foodandwine.com/thmb/vH_HdVoP4hB-foa7t6cc5gKdeMk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Classic-Hot-Wings-FT-BLOG0207-2ab253bb77bd4c2985c166aa258ddbbd.jpg"],
+["Beef Soup","$60","https://images.food52.com/N2r2bk2BFO2PKjBEo8DmSCBefZc=/785232a2-1482-4a18-aae3-f08ae1efd807--2020-1215_vegetable-beef-soup_3x2_rocky-luten_016.jpg"],
+["Oyster Plate","$170","https://www.cassandraskitchen.com/cdn/shop/files/e715a89dc53ccf4fc1cb8650dfca8998e089e57198de77837a766f867278e574.jpg?v=1745413876&width=1946"],
+["Luxury Salad","$58","https://www.datocms-assets.com/20941/1606313557-worlds-most-famous-salads-greek.jpeg?auto=format&dpr=0.16&fit=max&w=5472"],
+["BBQ Chicken","$80","https://www.foodnetwork.com/content/dam/images/food/fullset/2011/4/12/0/FN_Ultimate-BBQ-Chicken_s4x3.jpg"],
+["Doner Kebab","$65","https://www.giverecipe.com/wp-content/uploads/2020/10/Turkish-Doner-Kebab.jpg"],
+["Ramen","$77","https://assets.tmecosys.cn/image/upload/t_web_rdp_recipe_584x480/img/recipe/ras/Assets/17eefccc0612317aa9f2ce1fbaae56cc/Derivates/3740e0c14b97c50890905a1961b9eb542959cc06.jpg"],
+["Milkshake","$40","https://www.foodandwine.com/thmb/_rhSf9y1TCMtFUNlGuCqfADZ8q8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Black-and-White-Milkshake-FT-MAG-RECIPE-0325-c41193710f4944d6a19ecbd8498e6850.jpg"],
+["Burger Deluxe","$100","https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjEx_lJLlFmvZHnQQ59Vz8kRuV5PwibP3AveD00r1Sf-iX-POz4MpLh75GQf3tbQK347mT07YICwyJ_r_g_HXR0mN3DW4LUyo7ubchrBIuJK5TqY78VSKwHhuKRy1hjw4SzQUKqTF7AdlAr/s1600/aqIMG_6288fsq.jpg"],
+["Steak Salad","$85","https://breathingandcooking.com/wp-content/uploads/2021/09/steak-salad-2.jpg"],
+["Chocolate Mousse","$55","https://www.splashoftaste.com/wp-content/uploads/2025/10/Chocolate-Mousse-32-1024x682.jpg"],
+["Sea Bass","$120","https://assets.epicurious.com/photos/5882973f00b8786e0adf1637/1:1/w_2560%2Cc_limit/pan-fried-sea-bass-with-miso-lemon-and-thyme-glazed-roasted-vegetables-HC-012017.jpg"],
+["Duck Breast","$135","https://images.immediate.co.uk/production/volatile/sites/30/2018/10/orange-glazed-duck-breasts-2b9427d.jpg"],
+["Lamb Chops","$145","https://www.seriouseats.com/thmb/7krlJdfnpXB53aqHg-vBSHjiDPc=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/perfectly-grilled-lamb-rib-or-loin-chops-recipe-hero-03-262fe2defc7c491688cb2d363dad3446.JPG"],
+["Cappuccino","$32","https://buy.am/media/image/d3/a6/02/coffeeshop-coffee010.webp"],
+["Fruit Dessert","$50","https://cdn.prod.website-files.com/64cd25c0e95c58214f511753/6762383aed43ee0664b11167_Wonky%20Fruit%20Christmas%20wreath%20-min.JPG"],
+["Truffle Burger","$110","https://www.gordonramsayrestaurants.com/assets/Uploads/_resampled/CroppedFocusedImage108081026-62-Truffle-Makers-Burger-1400px.jpg"],
+["Salad Bowl","$52","https://thatsaladlady.com/wp-content/uploads/2021/03/Ultimate_Salad_Bowl-scaled.jpg"],
+["Grilled Lobster","$175","https://playswellwithbutter.com/wp-content/uploads/2024/06/Grilled-Lobster-Tails-14.jpg"],
+["Steak Rice","$90","https://production-media.gousto.co.uk/cms/mood-image/R-1749-Teriyaki-Rump-Steak-Rice--Sesame-Pak-Choi-1758187960546.jpg"],
+["Hot Chocolate","$38","https://img.freepik.com/free-photo/two-cup-hot-chocolate-with-marshmallow_114579-6867.jpg?semt=ais_hybrid&w=740&q=80"],
+["Luxury Pizza","$105","https://www.foodandwine.com/thmb/3kzG4PWOAgZIIfZwMBLKqoTkaGQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/margherita-pizza-with-argula-and-prosciutto-FT-RECIPE0721-04368ec288a84d2e997573aca0001d98.jpg"],
+["Chicken Wrap","$60","https://sailorbailey.com/wp-content/uploads/2023/04/Cajun-Chicken-Wrap.jpg"],
+["Cheese Platter","$95","https://cravingsjournal.com/wp-content/uploads/2020/01/tabla-de-quesos-11.jpg"]
+];
+
+const box=document.getElementById('foods');
+
+foods.forEach(f=>{
+box.innerHTML+=`
+<div class="card">
+<img src="${f[2]}">
+<div class="content">
+<div class="top">
+<div class="food-name">${f[0]}</div>
+<div class="price">${f[1]}</div>
+</div>
+<p class="desc">Premium luxury dish with high quality ingredients.</p>
+<button class="order-btn" onclick="window.open('https://t.me/xllmnn_77?text=${encodeURIComponent('Men '+f[0]+' buyurtma qilmoqchiman')}')">Order</button>
+</div>
+</div>`
+})
+</script>
+
+</body>
+</html>
